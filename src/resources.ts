@@ -2,7 +2,7 @@ import { Page } from './pagination.js';
 import type { Query, RequestOptions, Transport } from './transport.js';
 import type {
   BillingMethod, Company, CreateCustomerParams, CreateFormationParams, Customer, DocumentInfo, Filing, FilingSimulationOutcome, Formation,
-  FormationSignatures, FormationSimulationOutcome, ImportCompanyParams, ListParams, Market, Meta, NameCheck, Params, Partner, ResourceListParams, ServiceRequest,
+  FormationSignatures, FormationSimulationOutcome, ImportCompanyParams, ListParams, Market, Meta, NameCheck, NameCheckCompanyType, Params, Partner, ResourceListParams, ServiceRequest,
   SureformationObject, UpdateCustomerParams, UpdatePartnerFieldsParams, UploadCompanyDocumentParams, UploadedCompanyDocument, UploadFile, WebhookEndpoint, WebhookEndpointParams, WebhookEvent,
 } from './types.js';
 
@@ -169,7 +169,11 @@ export class Products extends Resource {
 }
 
 export class NameChecks extends Resource {
-  check(market: Market, name: string, opts?: RequestOptions) { return this.get<NameCheck>('name-check', { market, name }, opts); }
+  /** `company_type` is UK only and checks the name ending against the type; the API rejects it for `ie`. */
+  check(market: Market, name: string, opts?: RequestOptions & { company_type?: NameCheckCompanyType }) {
+    const { company_type, ...requestOptions } = opts ?? {};
+    return this.get<NameCheck>('name-check', { market, name, ...(company_type ? { company_type } : {}) }, requestOptions);
+  }
 }
 
 export class Balance extends Resource {

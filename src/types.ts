@@ -249,6 +249,8 @@ export interface Partner extends SureformationObject {
   key: { id: string | null; name: string | null; scopes: string[]; expires_at: string | null };
 }
 
+export type NameCheckCompanyType = 'private_shares' | 'private_guarantee' | 'plc' | 'llp';
+
 export interface NameCheck {
   market: Market;
   name: string;

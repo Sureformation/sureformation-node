@@ -26,6 +26,8 @@ import Sureformation from '@sureformation/node'; // or: const { Sureformation } 
 const sf = new Sureformation(process.env.SUREFORMATION_API_KEY!); // sf_test_...
 
 const check = await sf.nameCheck.check('uk', 'Acme Widgets Ltd');
+// Optional, UK only: check the ending against the company type
+// await sf.nameCheck.check('uk', 'Acme Widgets Ltd', { company_type: 'private_shares' });
 if (!check.can_proceed) throw new Error(check.message);
 
 const formation = await sf.formations.create(

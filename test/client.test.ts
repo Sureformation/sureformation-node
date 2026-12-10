@@ -42,6 +42,16 @@ describe('Sureformation client', () => {
     expect(() => new Sureformation('nope')).toThrow();
   });
 
+  it('sends company_type on a name check only when given', async () => {
+    const { sf, calls } = client([json(200, { data: { can_proceed: true } }), json(200, { data: { can_proceed: true } })]);
+
+    await sf.nameCheck.check('uk', 'Acme Ltd');
+    await sf.nameCheck.check('uk', 'Acme LLP', { company_type: 'llp' });
+
+    expect(new URL(calls[0]!.url).searchParams.has('company_type')).toBe(false);
+    expect(new URL(calls[1]!.url).searchParams.get('company_type')).toBe('llp');
+  });
+
   it('creates a formation with auth, JSON and an automatic Idempotency-Key', async () => {
     const { sf, calls } = client([json(201, { data: { id: 'frm_1', status: 'draft' } }, { 'Request-Id': 'req_9' })]);
 

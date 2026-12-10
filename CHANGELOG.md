@@ -4,6 +4,8 @@ All notable changes to this package are documented here. The format follows Keep
 
 ## Unreleased
 
+- `nameCheck.check()` accepts an optional `company_type` in its options (`private_shares`, `private_guarantee`, `plc` or `llp`; UK only); new `NameCheckCompanyType` type.
+
 ## 0.1.0 - 2026-12-09
 
 - First release: formations (UK and Ireland), companies, filings, service requests, documents, products, name check, partner, balance, customers, webhook endpoints, events and the sandbox simulator, with TypeScript types for the main resources.
