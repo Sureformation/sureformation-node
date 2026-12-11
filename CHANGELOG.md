@@ -2,6 +2,12 @@
 
 All notable changes to this package are documented here. The format follows Keep a Changelog; versions follow SemVer.
 
+## 0.3.0 - 2026-12-11
+
+- New `officeAddresses.list(params)` (`GET /office-addresses`) and `OfficeAddress` type: the UK registered office and service addresses supplied with our address products, with the products that supply each.
+- `products` carry `addresses` (office address ids the product supplies, or `null`); new `Product` type.
+- `formations.updateRegisteredOffice()` accepts `use_office_service` and `office_address_id`; `addPerson()` and `updatePerson()` accept `use_service_address_service` and `service_address_id`. Formation `company.office_address_id` and each person's `service_address_id` are returned.
+
 ## 0.2.0 - 2026-12-11
 
 - `products` include `company_type` on packages (the company a package forms; UK `private_shares`, `private_guarantee`, `plc`, `llp`; Ireland `ltd`, `dac`, `clg`), `null` on services.

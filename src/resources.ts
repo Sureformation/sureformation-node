@@ -2,7 +2,7 @@ import { Page } from './pagination.js';
 import type { Query, RequestOptions, Transport } from './transport.js';
 import type {
   BillingMethod, Company, CreateCustomerParams, CreateFormationParams, Customer, DocumentInfo, Filing, FilingSimulationOutcome, Formation,
-  FormationSignatures, FormationSimulationOutcome, ImportCompanyParams, ListParams, Market, Meta, NameCheck, NameCheckCompanyType, Params, Partner, ResourceListParams, ServiceRequest,
+  FormationSignatures, FormationSimulationOutcome, ImportCompanyParams, ListParams, Market, Meta, NameCheck, NameCheckCompanyType, OfficeAddress, Params, Partner, Product, ResourceListParams, ServiceRequest,
   SureformationObject, UpdateCustomerParams, UpdatePartnerFieldsParams, UploadCompanyDocumentParams, UploadedCompanyDocument, UploadFile, WebhookEndpoint, WebhookEndpointParams, WebhookEvent,
 } from './types.js';
 
@@ -165,7 +165,13 @@ export class Documents extends Resource {
 }
 
 export class Products extends Resource {
-  list(params: { market?: Market } = {}, opts?: RequestOptions) { return this.page('products', params, opts); }
+  list(params: { market?: Market } = {}, opts?: RequestOptions) { return this.page<Product>('products', params, opts); }
+}
+
+/** The UK registered office and service addresses supplied with our address products. */
+export class OfficeAddresses extends Resource {
+  /** Pass an `id` as `office_address_id` (registered office) or `service_address_id` (a person) after ordering a product that supplies it. */
+  list(params: { product?: string; jurisdiction?: string } = {}, opts?: RequestOptions) { return this.page<OfficeAddress>('office-addresses', params, opts); }
 }
 
 export class NameChecks extends Resource {

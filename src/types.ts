@@ -70,7 +70,9 @@ export interface Formation extends SureformationObject, PartnerFields {
   created_at?: string | null;
   updated_at?: string | null;
   /** On a single formation only. */
+  /** Includes `office_address_id` (number or null) when the registered office is one of ours. */
   company?: Record<string, unknown>;
+  /** Each person includes `service_address_id` (number or null). */
   people?: Array<Record<string, unknown>>;
   share_classes?: Array<Record<string, unknown>>;
   shareholdings?: Array<Record<string, unknown>>;
@@ -98,6 +100,23 @@ export interface UpdatePartnerFieldsParams {
   customer_id?: string | null;
   external_reference?: string | null;
   metadata?: Record<string, unknown>;
+}
+
+export interface Product {
+  id: string;
+  /** Ids of the office addresses this product supplies (see `officeAddresses.list()`), or null. */
+  addresses: number[] | null;
+  [key: string]: unknown;
+}
+
+export interface OfficeAddress {
+  id: number;
+  label: string;
+  address: { line_1: string; line_2: string | null; town: string; county: string | null; postcode: string; country: string };
+  jurisdictions: string[];
+  is_default: boolean;
+  registered_office: { supplied: boolean; products: string[] };
+  service_address: { supplied: boolean; products: string[] };
 }
 
 export interface Company extends SureformationObject, PartnerFields {

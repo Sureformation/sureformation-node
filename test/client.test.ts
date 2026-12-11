@@ -238,6 +238,17 @@ describe('Sureformation client', () => {
     expect(JSON.parse(calls[1]!.init.body as string)).toEqual({ market: 'uk', amount: 50000 });
   });
 
+  it('lists office addresses with filters', async () => {
+    const { sf, calls } = client([json(200, { data: [{ id: 7, label: 'London office', is_default: true }] })]);
+
+    const page = await sf.officeAddresses.list({ product: 'registered-office', jurisdiction: 'england-wales' });
+
+    expect(calls[0]!.url).toMatch(/\/office-addresses\?/);
+    expect(calls[0]!.url).toContain('product=registered-office');
+    expect(calls[0]!.url).toContain('jurisdiction=england-wales');
+    expect(page.data[0]!.id).toBe(7);
+  });
+
   it('reads the balance and its ledger per market', async () => {
     const { sf, calls } = client([json(200, { data: { balance: 0 } }), json(200, { data: [], meta: { next_cursor: null } })]);
 

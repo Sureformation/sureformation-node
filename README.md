@@ -106,7 +106,7 @@ await sf.sandbox.simulateFiling(filing.id, 'accepted');           // accepted | 
 
 ## Resources
 
-`partner`, `formations`, `companies`, `filings`, `serviceRequests`, `documents`, `products`, `nameCheck`, `balance`, `customers`, `webhookEndpoints`, `events` and `sandbox` have the same methods as the [PHP SDK](../php/README.md#resources), with `list()` in place of `all()` and `delete()` in place of `remove()`. `sf.request(method, path, { query, body })` calls any endpoint the SDK does not cover yet. Responses are plain objects; `formations`, `companies`, `filings`, `serviceRequests`, `customers`, `webhookEndpoints`, `partner` and `nameCheck` have TypeScript interfaces, and `lastResponse` (non-enumerable) carries the request id, status and headers.
+`partner`, `formations`, `companies`, `filings`, `serviceRequests`, `documents`, `products`, `officeAddresses`, `nameCheck`, `balance`, `customers`, `webhookEndpoints`, `events` and `sandbox` have the same methods as the [PHP SDK](../php/README.md#resources), with `list()` in place of `all()` and `delete()` in place of `remove()`. `sf.request(method, path, { query, body })` calls any endpoint the SDK does not cover yet. Responses are plain objects; `formations`, `companies`, `filings`, `serviceRequests`, `customers`, `webhookEndpoints`, `partner` and `nameCheck` have TypeScript interfaces, and `lastResponse` (non-enumerable) carries the request id, status and headers.
 
 List filters on formations and companies: `limit` (1 to 100), `customer_id`, `external_reference`, `created_from`, `created_to`, `q`, `status`. Money is an integer in minor units.
 

@@ -1,5 +1,5 @@
 import {
-  Balance, Companies, Customers, Documents, Events, Filings, Formations, NameChecks, Partners, Products, Sandbox, ServiceRequests, WebhookEndpoints,
+  Balance, Companies, Customers, Documents, Events, Filings, Formations, NameChecks, OfficeAddresses, Partners, Products, Sandbox, ServiceRequests, WebhookEndpoints,
 } from './resources.js';
 import { Transport, baseUrlFor, type ClientOptions, type Query, type RawResponse, type RequestOptions } from './transport.js';
 
@@ -28,6 +28,7 @@ export class Sureformation {
   readonly serviceRequests: ServiceRequests;
   readonly documents: Documents;
   readonly products: Products;
+  readonly officeAddresses: OfficeAddresses;
   readonly nameCheck: NameChecks;
   readonly balance: Balance;
   readonly customers: Customers;
@@ -52,6 +53,7 @@ export class Sureformation {
     this.serviceRequests = new ServiceRequests(this.transport);
     this.documents = new Documents(this.transport);
     this.products = new Products(this.transport);
+    this.officeAddresses = new OfficeAddresses(this.transport);
     this.nameCheck = new NameChecks(this.transport);
     this.balance = new Balance(this.transport);
     this.customers = new Customers(this.transport);
