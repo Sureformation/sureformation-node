@@ -237,4 +237,15 @@ describe('Sureformation client', () => {
     expect(calls[1]!.url).toMatch(/\/sandbox\/balance\/top-up$/);
     expect(JSON.parse(calls[1]!.init.body as string)).toEqual({ market: 'uk', amount: 50000 });
   });
+
+  it('reads the balance and its ledger per market', async () => {
+    const { sf, calls } = client([json(200, { data: { balance: 0 } }), json(200, { data: [], meta: { next_cursor: null } })]);
+
+    await sf.balance.retrieve('ie');
+    await sf.balance.entries('uk', { limit: 10 });
+
+    expect(calls[0]!.url).toMatch(/\/balance\?market=ie$/);
+    expect(calls[1]!.url).toContain('market=uk');
+    expect(calls[1]!.url).toContain('limit=10');
+  });
 });

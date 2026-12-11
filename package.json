@@ -1,6 +1,6 @@
 {
   "name": "@sureformation/node",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Official Node.js / TypeScript library for the Sure Formation Partner API: UK and Irish company formations, filings, webhooks and sandbox.",
   "license": "MIT",
   "author": "Sure Formation (https://sureformation.co.uk)",

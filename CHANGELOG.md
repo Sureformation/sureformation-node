@@ -2,8 +2,9 @@
 
 All notable changes to this package are documented here. The format follows Keep a Changelog; versions follow SemVer.
 
-## Unreleased
+## 0.2.0 - 2026-12-11
 
+- **Breaking:** `balance.retrieve(market)` and `balance.entries(market, params)` take the market (`uk` or `ie`). The API requires it, so `retrieve()` without it got a 422.
 - `nameCheck.check()` accepts an optional `company_type` in its options (`private_shares`, `private_guarantee`, `plc` or `llp`; UK only); new `NameCheckCompanyType` type.
 
 ## 0.1.0 - 2026-12-09

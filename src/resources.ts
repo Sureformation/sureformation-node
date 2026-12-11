@@ -177,8 +177,10 @@ export class NameChecks extends Resource {
 }
 
 export class Balance extends Resource {
-  retrieve(opts?: RequestOptions) { return this.get('balance', undefined, opts); }
-  entries(params: ListParams = {}, opts?: RequestOptions) { return this.page('balance/entries', params, opts); }
+  /** The balance, billing method and saved card in one market (`uk` or `ie`): each market has its own balance. */
+  retrieve(market: Market, opts?: RequestOptions) { return this.get('balance', { market }, opts); }
+  /** The balance ledger in one market, newest first. */
+  entries(market: Market, params: ListParams = {}, opts?: RequestOptions) { return this.page('balance/entries', { market, ...params }, opts); }
 }
 
 export class Customers extends Resource {
