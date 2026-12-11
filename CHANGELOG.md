@@ -4,6 +4,7 @@ All notable changes to this package are documented here. The format follows Keep
 
 ## 0.2.0 - 2026-12-11
 
+- `products` include `company_type` on packages (the company a package forms; UK `private_shares`, `private_guarantee`, `plc`, `llp`; Ireland `ltd`, `dac`, `clg`), `null` on services.
 - **Breaking:** `balance.retrieve(market)` and `balance.entries(market, params)` take the market (`uk` or `ie`). The API requires it, so `retrieve()` without it got a 422.
 - `nameCheck.check()` accepts an optional `company_type` in its options (`private_shares`, `private_guarantee`, `plc` or `llp`; UK only); new `NameCheckCompanyType` type.
 
