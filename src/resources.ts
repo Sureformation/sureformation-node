@@ -1,8 +1,8 @@
 import { Page } from './pagination.js';
 import type { Query, RequestOptions, Transport } from './transport.js';
 import type {
-  BillingMethod, Company, CreateCustomerParams, CreateFormationParams, Customer, DocumentInfo, Filing, FilingSimulationOutcome, Formation,
-  FormationSignatures, FormationSimulationOutcome, ImportCompanyParams, ListParams, Market, Meta, NameCheck, NameCheckCompanyType, OfficeAddress, Params, Partner, Product, ResourceListParams, ServiceRequest,
+  BillingMethod, Company, CompanySimulationOutcome, CreateCustomerParams, CreateFormationParams, Customer, DocumentInfo, Filing, FilingSimulationOutcome, Formation,
+  FormationSignatures, FormationSimulationOutcome, FormationSimulationParams, ImportCompanyParams, ListParams, Market, Meta, NameCheck, NameCheckCompanyType, OfficeAddress, Params, Partner, Product, ResourceListParams, ServiceRequest,
   SureformationObject, UpdateCustomerParams, UpdatePartnerFieldsParams, UploadCompanyDocumentParams, UploadedCompanyDocument, UploadFile, WebhookEndpoint, WebhookEndpointParams, WebhookEvent,
 } from './types.js';
 
@@ -212,8 +212,21 @@ export class Events extends Resource {
 
 /** Sandbox simulator (sf_test_ keys only). */
 export class Sandbox extends Resource {
-  simulateFormation(id: string, outcome: FormationSimulationOutcome, note?: string | null, opts?: RequestOptions) {
-    return this.post<Formation>(`sandbox/formations/${enc(id)}/simulate`, note ? { outcome, note } : { outcome }, opts);
+  /**
+   * `params` is the note (the reason for changes_requested and rejected) or `{ note, incorporated_on }`;
+   * `incorporated_on` (YYYY-MM-DD, up to 3 years ago, with `incorporated` only) backdates the company.
+   */
+  simulateFormation(id: string, outcome: FormationSimulationOutcome, params?: string | FormationSimulationParams | null, opts?: RequestOptions) {
+    const extra: FormationSimulationParams = typeof params === 'string' ? { note: params } : (params ?? {});
+    const body = Object.fromEntries(Object.entries({ outcome, ...extra }).filter(([, v]) => v !== undefined && v !== null && v !== ''));
+    return this.post<Formation>(`sandbox/formations/${enc(id)}/simulate`, body, opts);
+  }
+  /**
+   * Play our team's check on an Irish company added by number while its `claim_status` is "pending":
+   * `claim_verified` returns the company, `claim_rejected` removes it.
+   */
+  simulateCompany(id: string, outcome: CompanySimulationOutcome, opts?: RequestOptions) {
+    return this.post<Company>(`sandbox/companies/${enc(id)}/simulate`, { outcome }, opts);
   }
   simulateFiling(id: string, outcome: FilingSimulationOutcome, note?: string | null, opts?: RequestOptions) {
     return this.post<Filing>(`sandbox/filings/${enc(id)}/simulate`, note ? { outcome, note } : { outcome }, opts);

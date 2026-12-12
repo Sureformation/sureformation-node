@@ -102,6 +102,8 @@ The header is `Sureformation-Signature: t=<unix>,v1=<hex HMAC-SHA256 of "t.body"
 await sf.sandbox.topUp('uk', 50000); // minor units
 await sf.sandbox.simulateFormation(formation.id, 'incorporated'); // approved | changes_requested | incorporated | rejected
 await sf.sandbox.simulateFiling(filing.id, 'accepted');           // accepted | rejected
+await sf.sandbox.simulateFormation(formation.id, 'incorporated', { incorporated_on: '2025-01-15' }); // backdated
+await sf.sandbox.simulateCompany(company.id, 'claim_verified');   // claim_verified | claim_rejected (Irish claims)
 ```
 
 ## Resources

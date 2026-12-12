@@ -2,6 +2,12 @@
 
 All notable changes to this package are documented here. The format follows Keep a Changelog; versions follow SemVer.
 
+## 0.4.0 - 2026-12-13
+
+- New `sandbox.simulateCompany(id, outcome)` (`POST /sandbox/companies/{id}/simulate`): `claim_verified` or `claim_rejected` on an Irish company added by number; new `CompanySimulationOutcome` type.
+- `sandbox.simulateFormation()` takes `{ note, incorporated_on }` as its third argument (a string is still the note): `incorporated_on` backdates a simulated incorporation up to 3 years. New `FormationSimulationParams` type.
+- Company `officers` are typed as `CompanyOfficer`: `relationship_id` (Ireland, for B10 `officer_id` and `signatory_id`) or `birth_month` and `birth_year` (UK).
+
 ## 0.3.0 - 2026-12-11
 
 - New `officeAddresses.list(params)` (`GET /office-addresses`) and `OfficeAddress` type: the UK registered office and service addresses supplied with our address products, with the products that supply each.

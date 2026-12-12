@@ -119,6 +119,18 @@ export interface OfficeAddress {
   service_address: { supplied: boolean; products: string[] };
 }
 
+/** A current officer as the register shows it. */
+export interface CompanyOfficer {
+  name: string;
+  role: string;
+  appointed_on: string | null;
+  /** Ireland: the CRO relationship id, sent as B10's `officer_id` and `signatory_id` (null until the next register sync). */
+  relationship_id?: string | null;
+  /** UK: as Companies House publishes them, when known. */
+  birth_month?: number | null;
+  birth_year?: number | null;
+}
+
 export interface Company extends SureformationObject, PartnerFields {
   market: Market;
   company_number: string;
@@ -128,7 +140,7 @@ export interface Company extends SureformationObject, PartnerFields {
   incorporated_on?: string | null;
   formation_id?: string | null;
   registered_office?: Record<string, unknown> | null;
-  officers?: Array<Record<string, unknown>>;
+  officers?: CompanyOfficer[];
   next_confirmation_statement_due?: string | null;
   next_accounts_due?: string | null;
   next_annual_return_due?: string | null;
@@ -319,6 +331,13 @@ export interface WebhookEvent<T = Record<string, unknown>> {
 
 export type FormationSimulationOutcome = 'approved' | 'changes_requested' | 'incorporated' | 'rejected';
 export type FilingSimulationOutcome = 'accepted' | 'rejected';
+export type CompanySimulationOutcome = 'claim_verified' | 'claim_rejected';
+
+export interface FormationSimulationParams {
+  note?: string | null;
+  /** YYYY-MM-DD, up to 3 years ago; with outcome `incorporated` only. */
+  incorporated_on?: string | null;
+}
 
 /** A file to upload: a Blob/File, or raw data with a filename. */
 export type UploadFile = Blob | { data: Blob | Uint8Array | ArrayBuffer | string; filename: string; contentType?: string };
