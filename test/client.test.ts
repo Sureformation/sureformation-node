@@ -238,6 +238,18 @@ describe('Sureformation client', () => {
     expect(JSON.parse(calls[1]!.init.body as string)).toEqual({ market: 'uk', amount: 50000 });
   });
 
+  it('refreshes a company and reads the B1 prefill', async () => {
+    const { sf, calls } = client([json(200, { data: { id: 'co_1' } }), json(200, { data: { register_loaded: true } })]);
+
+    await sf.companies.refresh('co_1');
+    const prefill = await sf.companies.b1Prefill('co_1');
+
+    expect(calls[0]!.init.method).toBe('POST');
+    expect(calls[0]!.url).toMatch(/\/companies\/co_1\/refresh$/);
+    expect(calls[1]!.url).toMatch(/\/companies\/co_1\/filings\/B1\/prefill$/);
+    expect(prefill.register_loaded).toBe(true);
+  });
+
   it('backdates a sandbox incorporation and simulates a claim', async () => {
     const { sf, calls } = client([json(200, { data: {} }), json(200, { data: {} })]);
 

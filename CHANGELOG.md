@@ -2,6 +2,12 @@
 
 All notable changes to this package are documented here. The format follows Keep a Changelog; versions follow SemVer.
 
+## 0.5.0 - 2026-12-14
+
+- New `companies.refresh(id)` (`POST /companies/{id}/refresh`): re-reads the company from Companies House or the CRO (once per company every 10 minutes); a `company.updated` webhook lists what changed.
+- New `companies.b1Prefill(id)` (`GET /companies/{id}/filings/B1/prefill`) and `B1Prefill` type: Irish companies, what a new B1 starts from, read fresh from the CRO.
+- `WebhookEventType` includes `company.updated`.
+
 ## 0.4.0 - 2026-12-13
 
 - New `sandbox.simulateCompany(id, outcome)` (`POST /sandbox/companies/{id}/simulate`): `claim_verified` or `claim_rejected` on an Irish company added by number; new `CompanySimulationOutcome` type.

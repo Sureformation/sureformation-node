@@ -318,7 +318,23 @@ export type WebhookEventType =
   | 'filing.updated' | 'filing.late_fee_due' | 'service_request.updated' | 'payment.failed' | 'balance.low'
   | 'company.status_changed' | 'company.confirmation_statement_due' | 'company.accounts_due'
   | 'formation.signatures_required' | 'formation.signatures_completed' | 'filing.awaiting_signature'
-  | 'company.claim_verified' | 'company.claim_rejected';
+  | 'company.claim_verified' | 'company.claim_rejected' | 'company.updated';
+
+/** GET /companies/{id}/filings/B1/prefill: every B1 `data` field with the value a new B1 starts from. */
+export interface B1Prefill {
+  register_loaded: boolean;
+  register_directors: string[];
+  register_secretaries: string[];
+  register_office: string;
+  has_register_members: boolean;
+  members: Array<{ first_name: string; last_name: string; address: string; share_class: string; shares: string; past: boolean }>;
+  annual_return_date: string;
+  made_up_to: string;
+  last_return_date: string;
+  financial_year_from: string;
+  financial_year_to: string;
+  [field: string]: unknown;
+}
 
 /** A webhook event, as sent to your endpoint and listed by GET /v1/events. `data` is the resource it is about. */
 export interface WebhookEvent<T = Record<string, unknown>> {

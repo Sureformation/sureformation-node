@@ -54,6 +54,7 @@ await sf.nameCheck.check('ie', 'Acme Widgets Limited');
 const formation = await sf.formations.create({ market: 'ie', package: 'basic', company_name: 'Acme Widgets Limited' });
 
 // A filing for a company you hold: see companies.services(id) for the types and their fields ("B1" is an annual return).
+// Re-read a company from the register, or prefill an Irish annual return: companies.refresh(id), companies.b1Prefill(id).
 const filing = await sf.companies.createFiling(companyId, { type: 'B1', data: { /* fields */ } });
 await sf.filings.submit(filing.id, { billing_method: 'card' });
 await sf.filings.payLateFee(filing.id); // after a filing.late_fee_due event

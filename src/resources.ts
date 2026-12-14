@@ -1,7 +1,7 @@
 import { Page } from './pagination.js';
 import type { Query, RequestOptions, Transport } from './transport.js';
 import type {
-  BillingMethod, Company, CompanySimulationOutcome, CreateCustomerParams, CreateFormationParams, Customer, DocumentInfo, Filing, FilingSimulationOutcome, Formation,
+  B1Prefill, BillingMethod, Company, CompanySimulationOutcome, CreateCustomerParams, CreateFormationParams, Customer, DocumentInfo, Filing, FilingSimulationOutcome, Formation,
   FormationSignatures, FormationSimulationOutcome, FormationSimulationParams, ImportCompanyParams, ListParams, Market, Meta, NameCheck, NameCheckCompanyType, OfficeAddress, Params, Partner, Product, ResourceListParams, ServiceRequest,
   SureformationObject, UpdateCustomerParams, UpdatePartnerFieldsParams, UploadCompanyDocumentParams, UploadedCompanyDocument, UploadFile, WebhookEndpoint, WebhookEndpointParams, WebhookEvent,
 } from './types.js';
@@ -118,6 +118,10 @@ export class Companies extends Resource {
   retrieve(id: string, opts?: RequestOptions) { return this.get<Company>(`companies/${enc(id)}`, undefined, opts); }
   update(id: string, params: UpdatePartnerFieldsParams, opts?: RequestOptions) { return this.patch<Company>(`companies/${enc(id)}`, params, opts); }
   /** The filing and service types you can start for the company, with their fields. */
+  /** Re-read the company from Companies House or the CRO (once per company every 10 minutes); `company.updated` lists what changed. */
+  refresh(id: string, opts?: RequestOptions) { return this.post<Company>(`companies/${enc(id)}/refresh`, {}, opts); }
+  /** Irish companies: what a new B1 (annual return) starts from, read fresh from the CRO, keyed by the B1 `data` fields. */
+  b1Prefill(id: string, opts?: RequestOptions) { return this.get<B1Prefill>(`companies/${enc(id)}/filings/B1/prefill`, undefined, opts); }
   services(id: string, opts?: RequestOptions) { return this.page(`companies/${enc(id)}/services`, {}, opts); }
   documents(id: string, opts?: RequestOptions) { return this.page<DocumentInfo>(`companies/${enc(id)}/documents`, {}, opts); }
   /** Keep a historic document with the company (PDF, PNG or JPG up to 10 MB). */
